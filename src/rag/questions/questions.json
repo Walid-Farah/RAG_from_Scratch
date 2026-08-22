@@ -1,0 +1,116 @@
+[
+  {
+    "id": "fact_01",
+    "category": "direct_fact_retrieval",
+    "question": "What is the technical term for a cat's hairball?",
+    "ground_truth": "The technical term for a cat's hairball is a 'bezoar'."
+  },
+  {
+    "id": "fact_02",
+    "category": "direct_fact_retrieval",
+    "question": "Why is a cat unable to climb head-first down a tree?",
+    "ground_truth": "A cat cannot climb head first down a tree because every claw on its paws points the same way, forcing it to back down."
+  },
+  {
+    "id": "fact_03",
+    "category": "direct_fact_retrieval",
+    "question": "What is the origin and meaning of the name 'Egyptian Mau'?",
+    "ground_truth": "The Egyptian Mau is named after the Egyptian word for 'cat'."
+  },
+  {
+    "id": "fact_04",
+    "category": "direct_fact_retrieval",
+    "question": "Why are Siamese kittens born completely white?",
+    "ground_truth": "They are born white due to the heat inside the mother's uterus before birth, which prevents their temperature-sensitive albino genes from darkening their points."
+  },
+  {
+    "id": "fact_05",
+    "category": "direct_fact_retrieval",
+    "question": "What is the name and location of the extra organ cats use for smelling?",
+    "ground_truth": "It is called the Jacobson's organ, located in the upper surface (roof) of the mouth."
+  },
+  {
+    "id": "fact_06",
+    "category": "direct_fact_retrieval",
+    "question": "Which scientist invented the cat flap, and which of his cats inspired it?",
+    "ground_truth": "Isaac Newton invented the cat flap because his cat, Spithead, kept opening the door and ruining experiments in a dark room."
+  },
+  {
+    "id": "multi_hop_01",
+    "category": "multi_hop_reasoning",
+    "question": "How does the anatomy of a cat differ between its front paws and back paws regarding toe count and claw sharpness?",
+    "ground_truth": "Cats have five toes on each front paw and only four toes on each back paw. The claws on the back paws are less sharp than the front ones because back claws do not retract and become worn."
+  },
+  {
+    "id": "multi_hop_02",
+    "category": "multi_hop_reasoning",
+    "question": "According to the text, what are the primary anatomical differences between cats and humans concerning bones, heart rate, and brain similarities?",
+    "ground_truth": "Cats have 230 bones (humans have 206) and lack a collarbone; a cat's heart beats faster at 110 to 140 bpm (nearly twice as fast as a human heart); biologically, a cat's brain has identical emotional regions to humans."
+  },
+  {
+    "id": "multi_hop_03",
+    "category": "multi_hop_reasoning",
+    "question": "Explain the genetic reason why a male cat displaying both orange and black coat colors is almost always sterile.",
+    "ground_truth": "The gene for orange/black coat color is sex-linked on the X chromosome. A male normally has only one X chromosome (so either orange or black). To display both, he must carry all or part of two X chromosomes (an abnormal sex chromosome configuration), which renders him sterile."
+  },
+  {
+    "id": "multi_hop_04",
+    "category": "multi_hop_reasoning",
+    "question": "What mechanisms and cues help a cat find its way home during 'psi-traveling'?",
+    "ground_truth": "Cats are thought to rely on their biological clock, the angle of the sun, and magnetized cells in their brain / the Earth's magnetic field."
+  },
+  {
+    "id": "multi_hop_05",
+    "category": "multi_hop_reasoning",
+    "question": "How did the persecution of cats during the Spanish Inquisition impact public health in Europe?",
+    "ground_truth": "Pope Innocent VIII condemned cats as evil, causing thousands to be burned. The widespread killing led to an explosion in the rat population, which worsened the effects of the Black Death."
+  },
+  {
+    "id": "num_01",
+    "category": "numerical_extraction",
+    "question": "How many muscles control a cat's outer ear, and by how many degrees can it rotate them independently?",
+    "ground_truth": "A cat has 32 muscles controlling each outer ear and can rotate them independently by 180 degrees."
+  },
+  {
+    "id": "num_02",
+    "category": "numerical_extraction",
+    "question": "What is the normal body temperature range for a cat, and at what thresholds is it considered sick?",
+    "ground_truth": "Normal body temperature is between 100.5 °F and 102.5 °F. A cat is considered sick if its temperature falls below 100 °F or rises above 103 °F."
+  },
+  {
+    "id": "num_03",
+    "category": "numerical_extraction",
+    "question": "What was the total number of kittens produced by the record-holding cat named Dusty?",
+    "ground_truth": "Dusty gave birth to more than 420 kittens during her lifetime."
+  },
+  {
+    "id": "num_04",
+    "category": "numerical_extraction",
+    "question": "How many days does the gestation period of a domestic cat typically last?",
+    "ground_truth": "A cat is pregnant for about 58 to 65 days."
+  },
+  {
+    "id": "num_05",
+    "category": "numerical_extraction",
+    "question": "How long should fresh tap water sit before being given to a cat to avoid chlorine irritation?",
+    "ground_truth": "Tap water should sit for 24 hours to allow chlorine to dissipate."
+  },
+  {
+    "id": "neg_01",
+    "category": "adversarial_abstention",
+    "question": "What is the recommended brand of dry food for Persian cats mentioned in the text?",
+    "ground_truth": "I am sorry, but the provided text does not mention any specific brand of dry cat food for Persian cats."
+  },
+  {
+    "id": "neg_02",
+    "category": "adversarial_false_premise",
+    "question": "Why does the text state that cats prefer sweet treats over savory food?",
+    "ground_truth": "The premise is incorrect. The text explicitly states that cats do not have a sweet tooth due to a mutation in a key taste receptor, and they cannot taste sweets."
+  },
+  {
+    "id": "neg_03",
+    "category": "adversarial_abstention",
+    "question": "What was the name of the space station visited by the French cat Felicette in 1963?",
+    "ground_truth": "The text only mentions that Felicette was blasted into outer space in 1963 by France; it does not mention any space station."
+  }
+]
