@@ -2,6 +2,15 @@ from pathlib import Path
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
+import os
+from dotenv import load_dotenv
+from groq import Groq
+
+load_dotenv()
+
+client = Groq(
+    api_key=os.getenv("GROQ_API_KEY")
+)
 
 
 # 1 load document
@@ -60,6 +69,8 @@ def build_context(results):
 def build_prompt(question,context):
     prompt=f"""
 Answer the question using only the information provided in the context.
+If the answer cannot be found in the context, say:
+"I don't know based on the provided context."
 
 Context:
 {context}
@@ -71,6 +82,19 @@ Answer:
 """
     return prompt
 
+
+
+def generate_answer(prompt):
+    chat_completion = client.chat.completions.create(
+    messages=[
+        {
+            "role": "user",
+            "content": prompt,
+        }
+    ],
+    model="openai/gpt-oss-120b",
+)
+    return chat_completion.choices[0].message.content
 
 
 text = load_document("data/cat_facts.txt")
@@ -85,7 +109,17 @@ results=search(question,chunks,embedding)
 
 context=build_context(results)
 
-print(build_prompt(question,context))
+prompt=build_prompt(question,context)
+
+answer=generate_answer(prompt)
+
+print(answer)
+
+with open("src/rag/reponse_llm/reponse.txt", "w", encoding="utf-8") as f:
+    f.write(answer) 
+
+
+# print(build_prompt(question,context))
 
 
 # for i, result in enumerate(results):
