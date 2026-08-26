@@ -37,32 +37,39 @@ model=SentenceTransformer("all-MiniLM-L6-v2")
 
 
 # 4 recherche
-def search(question, chunks, embedding, top_k=3):
+def search(question, chunks, embedding, top_k=3,score_threshold=0.4):
 
     question_embedding=model.encode([question])
 
     scores=cosine_similarity(question_embedding,embedding)[0]
 
-    top_indices=np.argsort(scores)[::-1][:top_k]
+    top_indices=np.argsort(scores)[::-1]
 
     results=[]
 
     for index in top_indices:
+        if scores[index]<score_threshold:
+            break
+
         results.append({
             "chunk": chunks[index],
             "score": scores[index]
         })
 
+        if len(results)==top_k:
+            break
+
     return results
 
 ########
-def debug_search(question, chunks, embedding, top_k=3):
+def debug_search(question, chunks, embedding, top_k=3,score_threshold=0.4):
 
     results = search(
         question,
         chunks,
         embedding,
-        top_k
+        top_k,
+        score_threshold
     )
 
     print("\n" + "=" * 60)
