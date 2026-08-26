@@ -9,7 +9,7 @@ def load_document(path):
     return Path(path).read_text(encoding="utf-8")
 
 # 2 chunk 
-def chunk_text(text, chunk_size=20, overlap=50):
+def chunk_text(text, chunk_size=30, overlap=10):
     words = text.split()
     chunks = []
     start = 0
@@ -47,6 +47,32 @@ def search(question, chunks, embedding, top_k=3):
 
 
 
+def build_context(results):
+    context=""
+    for i,result in enumerate(results):
+        context+=f"[Document {i+1}] \n"
+        context+=result["chunk"]
+        context+="\n\n"
+
+    return context
+
+
+def build_prompt(question,context):
+    prompt=f"""
+Answer the question using only the information provided in the context.
+
+Context:
+{context}
+
+Question:
+{question}
+
+Answer:
+"""
+    return prompt
+
+
+
 text = load_document("data/cat_facts.txt")
 
 chunks = chunk_text(text)
@@ -57,14 +83,19 @@ question = "What is the technical term for a cat's hairball?"
 
 results=search(question,chunks,embedding)
 
-for i, result in enumerate(results):
+context=build_context(results)
 
-    print(f"\n--- RESULTAT {i + 1} ---")
+print(build_prompt(question,context))
 
-    print("Score :", result["score"])
 
-    print("Chunk :")
-    print(result["chunk"])
+# for i, result in enumerate(results):
+
+#     print(f"\n--- RESULTAT {i + 1} ---")
+
+#     print("Score :", result["score"])
+
+#     print("Chunk :")
+#     print(result["chunk"])
 
 
 # print(len(chunks))
