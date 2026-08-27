@@ -50,7 +50,8 @@ def search(question, chunks, embedding, top_k=3,score_threshold=0.4):
             break
 
         results.append({
-            "chunk": chunks[index],
+            "chunk": chunks[index]["text"],
+            "source": chunks[index]["source"],
             "score": scores[index]
         })
 
@@ -81,6 +82,7 @@ def debug_search(question, chunks, embedding, top_k=3,score_threshold=0.4):
 
         print(f"\n--- RESULTAT {i + 1} ---")
         print(f"Score : {result['score']:.4f}")
+        print(f"Source : {result['source']}")
         print("Chunk :")
         print(result["chunk"])
 
@@ -90,8 +92,8 @@ def debug_search(question, chunks, embedding, top_k=3,score_threshold=0.4):
 
 def build_context(results):
     context=""
-    for i,result in enumerate(results):
-        context+=f"[Document {i+1}] \n"
+    for result in results:
+        context+=f"[Source : {result['source']}] \n"
         context+=result["chunk"]
         context+="\n\n"
 
@@ -127,30 +129,78 @@ def generate_answer(prompt):
     return chat_completion.choices[0].message.content
 
 
-txt_text = load_document(
-    "data/cat_facts.txt"
+# txt_text = load_document(
+#     "data/cat_facts.txt"
+# )
+
+# pdf_text = load_document(
+#     "data/dog.pdf"
+# )
+
+
+# txt_chunks = chunk_text(txt_text)
+
+# pdf_chunks = chunk_text(pdf_text)
+
+# chunks= txt_chunks+pdf_chunks
+
+
+# print("Nombre de chunks TXT :", len(txt_chunks))
+
+# print("Nombre de chunks PDF :", len(pdf_chunks))
+
+# print("Nombre total de chunks :", len(chunks))
+
+#--------- charger tout ce qu'il y a dans Data
+data_folder = "data"
+
+all_chunks = []
+
+for file_path in os.listdir(data_folder):
+
+    full_path = os.path.join(
+        data_folder,
+        file_path
+    )
+
+    # On ignore les dossiers
+    if not os.path.isfile(full_path):
+        continue
+
+    # On accepte uniquement TXT et PDF
+    if not file_path.lower().endswith(
+        (".txt", ".pdf")
+    ):
+        continue
+
+    print(f"Chargement : {file_path}")
+
+    text = load_document(full_path)
+
+    chunks = chunk_text(text)
+
+    for chunk in chunks:
+
+        all_chunks.append({
+            "text": chunk,
+            "source": file_path
+        })
+
+
+print("\n" + "=" * 60)
+
+print(
+    f"Nombre total de chunks : {len(all_chunks)}"
 )
 
-pdf_text = load_document(
-    "data/dog.pdf"
-)
 
+texts = [
+    chunk["text"]
+    for chunk in all_chunks 
+]
 
-txt_chunks = chunk_text(txt_text)
+embedding = model.encode(texts)
 
-pdf_chunks = chunk_text(pdf_text)
-
-chunks= txt_chunks+pdf_chunks
-
-
-print("Nombre de chunks TXT :", len(txt_chunks))
-
-print("Nombre de chunks PDF :", len(pdf_chunks))
-
-print("Nombre total de chunks :", len(chunks))
-
-
-embedding=model.encode(chunks)
 
 # question = "What is the technical term for a cat's hairball?"
 
@@ -164,7 +214,7 @@ questions=["What is the technical term for a cat's hairball?",
            "How many permanent adult teeth do grown dogs have compared to grown cats?"]
 
 for question in questions:
-    results=debug_search(question,chunks,embedding,top_k=5)
+    results=debug_search(question,all_chunks,embedding,top_k=5)
 
     context=build_context(results)
 
