@@ -129,27 +129,6 @@ def generate_answer(prompt):
     return chat_completion.choices[0].message.content
 
 
-# txt_text = load_document(
-#     "data/cat_facts.txt"
-# )
-
-# pdf_text = load_document(
-#     "data/dog.pdf"
-# )
-
-
-# txt_chunks = chunk_text(txt_text)
-
-# pdf_chunks = chunk_text(pdf_text)
-
-# chunks= txt_chunks+pdf_chunks
-
-
-# print("Nombre de chunks TXT :", len(txt_chunks))
-
-# print("Nombre de chunks PDF :", len(pdf_chunks))
-
-# print("Nombre total de chunks :", len(chunks))
 
 #--------- charger tout ce qu'il y a dans Data
 data_folder = "data"
