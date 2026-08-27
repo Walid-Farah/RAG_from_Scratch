@@ -1,4 +1,3 @@
-from pathlib import Path
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
@@ -6,6 +5,8 @@ import os
 from dotenv import load_dotenv
 from groq import Groq
 import time
+from rag.document_loader import load_document
+
 
 load_dotenv()
 
@@ -14,9 +15,6 @@ client = Groq(
 )
 
 
-# 1 load document
-def load_document(path):
-    return Path(path).read_text(encoding="utf-8")
 
 # 2 chunk 
 def chunk_text(text, chunk_size=60, overlap=30):
@@ -129,9 +127,28 @@ def generate_answer(prompt):
     return chat_completion.choices[0].message.content
 
 
-text = load_document("data/cat_facts.txt")
+txt_text = load_document(
+    "data/cat_facts.txt"
+)
 
-chunks = chunk_text(text)
+pdf_text = load_document(
+    "data/dog.pdf"
+)
+
+
+txt_chunks = chunk_text(txt_text)
+
+pdf_chunks = chunk_text(pdf_text)
+
+chunks= txt_chunks+pdf_chunks
+
+
+print("Nombre de chunks TXT :", len(txt_chunks))
+
+print("Nombre de chunks PDF :", len(pdf_chunks))
+
+print("Nombre total de chunks :", len(chunks))
+
 
 embedding=model.encode(chunks)
 
@@ -140,8 +157,11 @@ embedding=model.encode(chunks)
 # results=search(question,chunks,embedding)
 
 questions=["What is the technical term for a cat's hairball?",
+           "What is the technical term for a dog's whiskers?",
            "According to the text, what are the primary anatomical differences between cats and humans concerning bones, heart rate, and brain similarities?",
-           "What was the name of the space station visited by the French cat Felicette in 1963?"]
+           "Who was the Soviet space dog that became the first animal to orbit the Earth aboard Sputnik 2?",
+           "What was the name of the space station visited by the French cat Felicette in 1963?",
+           "How many permanent adult teeth do grown dogs have compared to grown cats?"]
 
 for question in questions:
     results=debug_search(question,chunks,embedding,top_k=5)

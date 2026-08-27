@@ -1,0 +1,51 @@
+[
+  {
+    "id": "multi_01",
+    "target_doc": "dog_facts.txt",
+    "category": "direct_fact_dog",
+    "question": "What is the technical term for a dog's whiskers?",
+    "ground_truth": "The technical term for a dog's whiskers is 'vibrissae'."
+  },
+  {
+    "id": "multi_02",
+    "target_doc": "dog_facts.txt",
+    "category": "direct_fact_dog",
+    "question": "Which dog breed is known for being unable to bark and instead makes a yodel sound?",
+    "ground_truth": "The Basenji is the breed of dog that cannot bark and instead makes a yodel-like sound."
+  },
+  {
+    "id": "multi_03",
+    "target_doc": "dog_facts.txt",
+    "category": "direct_fact_dog",
+    "question": "Who was the Soviet space dog that became the first animal to orbit the Earth aboard Sputnik 2?",
+    "ground_truth": "Laika was the Soviet space dog that orbited the Earth in 1957 aboard Sputnik 2."
+  },
+  {
+    "id": "multi_04",
+    "target_doc": "cat_facts.txt",
+    "category": "direct_fact_cat",
+    "question": "Who was the first French cat sent into space in 1963?",
+    "ground_truth": "Félicette (also known as 'Astrocat') was the first French cat in space in 1963."
+  },
+  {
+    "id": "multi_05",
+    "target_doc": "both",
+    "category": "cross_comparison",
+    "question": "How many permanent adult teeth do grown dogs have compared to grown cats?",
+    "ground_truth": "Adult dogs have 42 permanent teeth, whereas adult cats have 30 permanent teeth."
+  },
+  {
+    "id": "multi_06",
+    "target_doc": "both",
+    "category": "cross_comparison",
+    "question": "Why do cats bury their waste compared to why dogs kick backward after defecating?",
+    "ground_truth": "Cats bury their feces to cover their scent and hide trails from predators, whereas dogs kick backward to mark territory using scent glands on their feet."
+  },
+  {
+    "id": "multi_07",
+    "target_doc": "none",
+    "category": "adversarial_abstention",
+    "question": "Which breed of parrot has the highest recorded lifespan in captivity?",
+    "ground_truth": "I am sorry, but the provided documents only contain facts about cats and dogs, with no information about parrots."
+  }
+]
